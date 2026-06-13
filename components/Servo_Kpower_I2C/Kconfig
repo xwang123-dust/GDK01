@@ -1,0 +1,20 @@
+menu "Servo Kpower I2C"
+    config SERVO_KPOWER_VERBOSE_LOG
+        bool "Verbose servo I2C control logs (angle/raw/I2C writes)"
+        default y
+        help
+            Emit INFO-level logs for sweep steps, goal position writes,
+            and present-position readback. Disable after bring-up.
+
+    config SERVO_KPOWER_KEEP_VDD_ON_BOOT
+        bool "Keep Kpower servo VDD enabled from boot (power timing test)"
+        default n
+        help
+            When enabled, servo VDD stays asserted from init and park skips rail-off.
+
+            Cold and warm delays plus post-ID settle timing are constants in
+            Servo_Kpower_I2C.cc.
+
+            This path shares I2C1 with ES8311, so avoid resetting the full bus
+            from the servo driver.
+endmenu

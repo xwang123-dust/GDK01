@@ -1,0 +1,3 @@
+menu "Servo Kpower I2C V2"
+    comment "Servo_Kpower_I2C_V2 reuses the shared SERVO_KPOWER_* diagnostics options."
+endmenu

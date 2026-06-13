@@ -1,0 +1,14 @@
+idf_component_register(
+    SRCS
+        "aw933xx_touch.cc"
+        "official/aw933xx.c"
+        "official/aw933xx_param.c"
+        "official/aw_bin_parse.c"
+    INCLUDE_DIRS
+        "include"
+    PRIV_INCLUDE_DIRS
+        "official"
+    REQUIRES
+        common_include
+        driver
+)
